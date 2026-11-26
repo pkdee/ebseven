@@ -3,7 +3,7 @@
  * 아직 정해지지 않은 값은 비워 두면 화면에 "준비 중" 칸이 대신 보이거나 그 줄이 빠진다.
  * 사진은 public/images/ 아래에 넣고 '/images/파일명.jpg' 처럼 적는다.
  *
- * 출처: 이플랫세븐 프로필(PDF), 유튜브 채널 @ebseven012 (2026-11-06 확인)
+ * 출처: 이플렛세븐 프로필(PDF), 유튜브 채널 @ebseven012 (2026-11-06 확인)
  */
 
 export type Member = {
@@ -55,12 +55,12 @@ export type Video = {
 
 export const site = {
   name: 'ebseven',
-  nameKo: '이플랫세븐',
+  nameKo: '이플렛세븐',
   /** 검색 결과 제목과 링크 미리보기에 쓰인다 */
-  title: '이플랫세븐 Ebseven',
+  title: '이플렛세븐 Ebseven',
   /** 검색 결과 제목 아래 설명. 네이버 서치어드바이저가 80자 이내를 권장한다 */
   description:
-    '이플랫세븐(ebseven)은 2026년 결성된 대전 기반의 전국구 라이브 밴드입니다. R&B와 팝을 중심으로 다양한 장르를 연주합니다.',
+    '이플렛세븐(ebseven)은 2026년 결성된 대전 기반의 전국구 라이브 밴드입니다. R&B와 팝을 중심으로 다양한 장르를 연주합니다.',
   /**
    * 검색엔진 소유 확인 코드. 비워 두면 태그를 넣지 않는다.
    * Google Search Console 에서 "HTML 태그" 방식을 고르면 나오는 content 값만 적는다.
@@ -79,9 +79,9 @@ export const site = {
   heroTagline: '아티스트와 관객, 지역과 음악을 잇는 밴드팀',
   /** 첫 화면 단체 사진 (1:1). 여러 장이면 슬라이드로 넘어간다. 첫 번째가 먼저 보인다. */
   teamPhotos: [
-    { src: '/images/team-1.jpg', alt: '계단에 모여 앉아 위를 올려다보는 이플랫세븐 여섯 멤버' },
-    { src: '/images/team-2.jpg', alt: '도심이 내려다보이는 옥상 잔디에 앉은 이플랫세븐 여섯 멤버' },
-    { src: '/images/team-3.jpg', alt: '옥상 잔디 위 악기 사이에 둘러앉은 이플랫세븐 여섯 멤버' },
+    { src: '/images/team-1.jpg', alt: '계단에 모여 앉아 위를 올려다보는 이플렛세븐 여섯 멤버' },
+    { src: '/images/team-2.jpg', alt: '도심이 내려다보이는 옥상 잔디에 앉은 이플렛세븐 여섯 멤버' },
+    { src: '/images/team-3.jpg', alt: '옥상 잔디 위 악기 사이에 둘러앉은 이플렛세븐 여섯 멤버' },
   ],
 };
 
@@ -92,7 +92,7 @@ export const about = {
     '지역 축제와 문화 행사, 버스킹, 라이브카페 등 다양한 공연 현장에서 지역 음악 문화의 활성화에 기여하고자 하며, 여러 아티스트와 관객, 지역과 음악을 연결하는 팀을 목표로 하고 있습니다.',
   ],
   nameStory:
-    "팀명 '이플랫세븐'은 음악 코드 E♭7에서 착안했습니다. 다양한 아티스트와 함께 조화를 만들어간다는 의미를 담고 있습니다.",
+    "팀명 '이플렛세븐'은 음악 코드 E♭7에서 착안했습니다. 다양한 아티스트와 함께 조화를 만들어간다는 의미를 담고 있습니다.",
 };
 
 export const links = {
@@ -122,10 +122,10 @@ export const history: HistoryItem[] = [
   { date: '2026-10-24', title: '프리비전스 돗자리 페스티벌' },
   { date: '2026-10-10', title: '대전 서구아트페스티벌', host: '대전 서구청', note: '밴드경연대회 대상 수상' },
   { date: '2026-09-12', title: '옐로우 스프링스 가을음악회', host: '대전 현대아울렛' },
-  { date: '2026-08-29', title: '이플랫세븐 제1회 정기공연', host: '이플랫세븐, 대전문화재단 후원' },
+  { date: '2026-08-29', title: '이플렛세븐 제1회 정기공연', host: '이플렛세븐, 대전문화재단 후원' },
   { date: '2026-07-25', title: '들썩들썩 in 대전', host: '대전문화재단' },
   { date: '2026-05-22', title: '대전 중구 길거리 문화공연', host: '대전 중구청' },
-  { date: '2025-12-20', title: '이플랫세븐 크리스마스 단독콘서트', host: '이플랫세븐' },
+  { date: '2025-12-20', title: '이플렛세븐 크리스마스 단독콘서트', host: '이플렛세븐' },
   { date: '2025-11-01', title: '반석천 페스티벌 공연', host: '인메이트, 반석천 연합회' },
   { date: '2025-10-18', title: '아날로그 스토어 원동락공소', host: '대전 동구동락' },
 ];
@@ -190,7 +190,7 @@ export const gallery: GalleryEvent[] = [
   },
   {
     date: '2026-08-29',
-    title: '이플랫세븐 제1회 정기공연',
+    title: '이플렛세븐 제1회 정기공연',
     photos: [
       { file: '01.jpg', width: 640, height: 960, alt: '양손 엄지를 들고 노래하는 보컬' },
       { file: '02.jpg', width: 1067, height: 1600, alt: '별빛 화면 앞에서 일렉 기타를 연주하는 모습' },
@@ -221,8 +221,8 @@ export const videos: Video[] = [
  * 2026-11-13 기준 채널의 쇼츠 전체(34개), 최신순. 새 쇼츠는 맨 위에 추가한다.
  */
 export const shorts: Video[] = [
-  { youtubeId: 'jFVigAdCeRw', title: '피어나 - 이플랫세븐 Teaser 2' },
-  { youtubeId: 'BTAic_Fu9vw', title: '피어나 - 이플랫세븐 Teaser 1' },
+  { youtubeId: 'jFVigAdCeRw', title: '피어나 - 이플렛세븐 Teaser 2' },
+  { youtubeId: 'BTAic_Fu9vw', title: '피어나 - 이플렛세븐 Teaser 1' },
   { youtubeId: 'cAj96fyMI9M', title: 'After LIKE' },
   { youtubeId: '5f-JE2Q5nLw', title: '맛동산 베이스' },
   { youtubeId: 'oWrb0lyZweo', title: '유니즌' },
@@ -276,7 +276,7 @@ export const album = {
   // Teaser 2 는 따로 잘라 둔 파일 없이 유튜브의 제목 카드 썸네일(16:9)을 쓴다. 앨범 칸이 세로라 가운데가 잘려 보인다.
   teaser: {
     youtubeId: 'jFVigAdCeRw',
-    title: '피어나 - 이플랫세븐 Teaser 2',
+    title: '피어나 - 이플렛세븐 Teaser 2',
     thumb: 'https://i.ytimg.com/vi/jFVigAdCeRw/maxresdefault.jpg',
   },
   /** 음원 사이트 바로가기. 앨범 소개 아래에 아이콘으로 보인다. */
@@ -295,45 +295,51 @@ export const album = {
 
 /**
  * 사이트에 들어오면 뜨는 알림창. null 로 두면 뜨지 않는다.
- * "7일간 보지 않기"를 누른 사람은 7일 동안 보지 않는다. 새 소식으로 바꾸면 id 도 바꿔서 바로 다시 보이게 한다.
+ * "오늘 하루 보지 않기"를 누른 사람은 그날 자정까지 보지 않는다. 새 소식으로 바꾸면 id 도 바꿔서 바로 다시 보이게 한다.
  * "닫기"는 창만 닫고, 새로고침하거나 다시 들어오면 또 뜬다.
  */
 export const popup: {
   id: string;
   image: string;
+  /** 사진 원본 크기. 이 비율대로 창 크기를 잡는다 */
+  width: number;
+  height: number;
   alt: string;
   href: string;
+  /** 바깥 사이트로 가는 주소면 새 탭에서 연다 */
+  external?: boolean;
   /** 사진 아래 글자. 작은 설명, 큰 제목, 제목 옆 영문 순서로 보인다 */
   label?: string;
   title?: string;
   titleEn?: string;
 } | null = {
-  id: 'blooming-2026-11',
-  image: album.cover,
-  alt: `${album.label} ${album.title}(${album.titleEn}) 커버. 누르면 앨범 소개로 이동`,
-  href: '#album',
-  label: `${site.nameKo} ${album.label}`,
-  title: album.title,
-  titleEn: album.titleEn,
+  id: 'christmas-concert-2026-12',
+  // 두둥 예매 페이지(https://dudoong.com/events/1989)의 첫 사진(공연 포스터)
+  image: '/images/popup-blooming-concert.jpg',
+  width: 1052,
+  height: 1495,
+  alt: '이플렛세븐 크리스마스 콘서트 Blooming 포스터. 2026년 12월 12일 토요일 오후 7시, 대전 원동락공소. 누르면 두둥 예매 페이지로 이동',
+  href: 'https://dudoong.com/events/1989',
+  external: true,
 };
 
 /** 팬아트 */
 export const fanart = [
   {
     image: '/images/fanart-artist-profile.jpg',
-    alt: '이플랫세븐 여섯 멤버를 색연필 그림체로 그린 Artist Profile 팬아트',
+    alt: '이플렛세븐 여섯 멤버를 색연필 그림체로 그린 Artist Profile 팬아트',
     width: 900,
     height: 1455,
   },
   {
     image: '/images/fanart-rooftop-live.jpg',
-    alt: '꽃이 핀 옥상에서 이플랫세븐이 밤하늘 아래 공연하는 모습을 그린 팬아트',
+    alt: '꽃이 핀 옥상에서 이플렛세븐이 밤하늘 아래 공연하는 모습을 그린 팬아트',
     width: 900,
     height: 1354,
   },
   {
     image: '/images/fanart-band-pencil.jpg',
-    alt: '건반, 기타, 드럼 스틱, 하늘색 베이스와 함께 모여 앉은 이플랫세븐 여섯 멤버를 촘촘한 색연필 그림체로 그린 팬아트',
+    alt: '건반, 기타, 드럼 스틱, 하늘색 베이스와 함께 모여 앉은 이플렛세븐 여섯 멤버를 촘촘한 색연필 그림체로 그린 팬아트',
     width: 900,
     height: 1200,
   },

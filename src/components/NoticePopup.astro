@@ -1,6 +1,6 @@
 ---
 /**
- * 사이트에 들어오면 뜨는 알림창 (지금은 1집 앨범 커버).
+ * 사이트에 들어오면 뜨는 알림창 (지금은 크리스마스 콘서트 포스터).
  * 내용은 src/data/site.ts 의 popup 에서 고친다.
  */
 import { popup } from '../data/site';
@@ -9,9 +9,14 @@ import { popup } from '../data/site';
 {
   popup && (
     <dialog class="notice" data-notice={popup.id} aria-label="새 소식" tabindex="-1">
-      <div class="card">
-        <a class="art" href={popup.href} data-notice-go>
-          <img src={popup.image} alt={popup.alt} width="1000" height="1000" decoding="async" />
+      <div class="card" style={`--ratio: ${popup.height / popup.width}`}>
+        <a
+          class="art"
+          href={popup.href}
+          data-notice-go
+          {...(popup.external ? { target: '_blank', rel: 'noopener' } : {})}
+        >
+          <img src={popup.image} alt={popup.alt} width={popup.width} height={popup.height} decoding="async" />
         </a>
         {popup.title && (
           <div class="info">
@@ -24,7 +29,7 @@ import { popup } from '../data/site';
         )}
         <div class="actions">
           <button type="button" class="never" data-notice-never>
-            7일간 보지 않기
+            오늘 하루 보지 않기
           </button>
           <button type="button" class="close" data-notice-close>
             닫기
@@ -38,9 +43,8 @@ import { popup } from '../data/site';
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('dialog[data-notice]');
   if (dialog) {
-    // "7일간 보지 않기"를 누르면 그때부터 7일 뒤 시각을 남긴다. 그 시각이 지나면 다시 뜬다.
+    // "오늘 하루 보지 않기"를 누르면 그날 밤 자정(방문자 기기 시간) 시각을 남긴다. 자정이 지나면 다시 뜬다.
     // "닫기"는 아무것도 남기지 않아 다음에 들어오면 다시 뜬다.
-    const HIDE_DAYS = 7;
     const hideKey = `ebseven-notice-hide-until:${dialog.dataset.notice}`;
     // 사생활 보호 모드 등에서는 저장소가 막혀 있을 수 있다. 그때는 그냥 매번 보여 준다.
     let hidden = false;
@@ -65,7 +69,9 @@ import { popup } from '../data/site';
     };
     dialog.querySelector('[data-notice-never]')!.addEventListener('click', () => {
       try {
-        window.localStorage.setItem(hideKey, String(Date.now() + HIDE_DAYS * 24 * 60 * 60 * 1000));
+        const midnight = new Date();
+        midnight.setHours(24, 0, 0, 0);
+        window.localStorage.setItem(hideKey, String(midnight.getTime()));
       } catch {
         /* 저장하지 못해도 창은 닫힌다 */
       }
@@ -76,7 +82,7 @@ import { popup } from '../data/site';
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) close();
     });
-    // 커버를 누르면 창을 닫고 앨범 소개로 이동한다
+    // 사진을 누르면 창을 닫고 링크로 이동한다
     dialog.querySelector('[data-notice-go]')!.addEventListener('click', close);
   }
 </script>
@@ -114,10 +120,10 @@ import { popup } from '../data/site';
     }
   }
 
-  /* 정사각형 커버 아래에 앨범 이름과 버튼 두 개가 붙은 카드.
-     화면이 낮으면 커버(카드 폭)가 줄어들어 버튼까지 한 화면에 들어온다 */
+  /* 사진 아래에 (있으면 제목과) 버튼 두 개가 붙은 카드. --ratio 는 사진의 세로/가로 비율.
+     화면이 낮으면 사진(카드 폭)이 줄어들어 버튼까지 한 화면에 들어온다 */
   .card {
-    width: min(420px, calc(100vw - 32px), calc(100dvh - 32px - 150px));
+    width: min(400px, calc(100vw - 32px), calc((100dvh - 32px - 60px) / var(--ratio)));
     overflow: hidden;
     background: var(--bg);
     border: 2px solid var(--brand-shadow);
@@ -130,7 +136,7 @@ import { popup } from '../data/site';
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / var(--ratio);
     object-fit: cover;
   }
   .info {

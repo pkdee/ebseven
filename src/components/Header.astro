@@ -1,16 +1,16 @@
 ---
-import { shows, gallery } from '../data/site';
+import { shows, gallery, links } from '../data/site';
 
 const nav = [
-  { href: '#album', label: '앨범' },
-  { href: '#about', label: '소개' },
-  { href: '#members', label: '멤버' },
-  { href: '#history', label: '이력' },
-  ...(gallery.length ? [{ href: '#photos', label: '사진' }] : []),
-  { href: '#videos', label: '영상' },
-  { href: '#fanart', label: '팬아트' },
+  { href: '#album', label: '앨범', en: 'Album' },
+  { href: '#about', label: '소개', en: 'About' },
+  { href: '#members', label: '멤버', en: 'Members' },
+  { href: '#history', label: '이력', en: 'History' },
+  ...(gallery.length ? [{ href: '#photos', label: '사진', en: 'Photos' }] : []),
+  { href: '#videos', label: '영상', en: 'Videos' },
+  { href: '#fanart', label: '팬아트', en: 'Fan Art' },
   // 등록된 공연이 없으면 일정 섹션이 숨겨지므로 메뉴에서도 뺀다.
-  ...(shows.length ? [{ href: '#schedule', label: '일정' }] : []),
+  ...(shows.length ? [{ href: '#schedule', label: '일정', en: 'Schedule' }] : []),
 ];
 ---
 
@@ -30,19 +30,48 @@ const nav = [
       <summary aria-label="메뉴 열기">
         <span></span><span></span>
       </summary>
-      <nav aria-label="모바일 메뉴">
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a href="#booking" data-soon>문의하기</a>
-      </nav>
+      {/* 휴대폰 메뉴: 헤더 아래 화면 전체를 덮는 패널. 항목이 차례로 떠오른다 */}
+      <div class="sheet">
+        <nav aria-label="모바일 메뉴">
+          {
+            nav.map((n, i) => (
+              <a href={n.href} style={`--i: ${i}`}>
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ko">{n.label}</span>
+                <span class="en">{n.en}</span>
+              </a>
+            ))
+          }
+        </nav>
+        <div class="sheet-foot" style={`--i: ${nav.length}`}>
+          <a class="btn btn--brand sheet-cta" href="#booking" data-soon>문의하기</a>
+          <p class="social">
+            {links.instagram && <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>}
+            {links.youtube && <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>}
+          </p>
+        </div>
+      </div>
     </details>
   </div>
 </header>
 
 <script>
-  // 모바일 메뉴에서 항목을 누르면 메뉴를 닫는다.
-  document.querySelectorAll<HTMLAnchorElement>('.menu nav a').forEach((a) => {
-    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open'));
-  });
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  if (menu) {
+    // 메뉴가 열려 있는 동안 뒤 페이지가 스크롤되지 않게 막는다
+    menu.addEventListener('toggle', () => {
+      document.documentElement.classList.toggle('menu-open', menu.open);
+      menu.querySelector('summary')!.setAttribute('aria-label', menu.open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    // 메뉴 안의 링크(섹션 이동, 문의하기)를 누르면 메뉴를 닫는다
+    menu.querySelectorAll<HTMLAnchorElement>('.sheet a').forEach((a) => {
+      a.addEventListener('click', () => menu.removeAttribute('open'));
+    });
+    // Esc 로 닫는다
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) menu.removeAttribute('open');
+    });
+  }
 </script>
 
 <style>
@@ -125,24 +154,122 @@ const nav = [
   .menu[open] summary span:last-child {
     transform: translateY(-4px) rotate(-45deg);
   }
-  .menu nav {
-    position: absolute;
+  /* 화면 기준으로 헤더 바로 아래부터 끝까지 덮는다.
+     헤더의 backdrop-filter 는 브라우저에 따라 fixed 의 기준을 헤더로 바꾸므로, 메뉴가 열린 동안에는 끈다 */
+  .sheet {
+    position: fixed;
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    left: 0;
     right: 0;
-    top: calc(100% + 10px);
-    min-width: 180px;
-    display: grid;
-    padding: 8px;
+    height: calc(100dvh - var(--header-h) - env(safe-area-inset-top, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 12px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--header-bg);
-    border: 1px solid var(--header-line);
-    border-radius: var(--radius);
+    color: var(--header-ink);
   }
-  .menu nav a {
-    padding: 10px 14px;
+  .menu[open] .sheet {
+    animation: sheet-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .sheet nav {
+    display: grid;
+  }
+  .sheet nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 2px;
+    color: inherit;
     text-decoration: none;
-    border-radius: 8px;
+    border-bottom: 1px solid var(--header-line);
   }
-  .menu nav a:hover {
-    background: var(--header-line);
+  .num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--brand-yellow);
+    min-width: 1.6em;
+  }
+  .ko {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .en {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--header-muted);
+  }
+  .sheet nav a:hover .ko,
+  .sheet nav a:focus-visible .ko {
+    color: var(--brand-yellow);
+  }
+  /* 항목이 위에서부터 차례로 떠오른다 */
+  .menu[open] .sheet nav a,
+  .menu[open] .sheet-foot {
+    animation: item-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation-delay: calc(60ms + var(--i) * 35ms);
+  }
+  .sheet-foot {
+    display: grid;
+    gap: 18px;
+  }
+  .sheet-cta {
+    width: 100%;
+    min-height: 54px;
+    font-size: 1.05rem;
+  }
+  .social {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .social a {
+    color: var(--header-muted);
+    text-decoration: none;
+  }
+  .social a:hover {
+    color: var(--header-ink);
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes item-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu[open] .sheet,
+    .menu[open] .sheet nav a,
+    .menu[open] .sheet-foot {
+      animation: none;
+    }
+  }
+  :global(html.menu-open) .header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--header-bg);
+  }
+  /* body 까지 막으면 body 가 스크롤 상자가 되어 sticky 헤더가 화면 밖으로 사라진다. html 만 막는다 */
+  :global(html.menu-open) {
+    overflow: hidden;
   }
 
   @media (max-width: 900px) {
